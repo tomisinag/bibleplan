@@ -1,0 +1,697 @@
+.App {
+  min-height: 100vh;
+  background: #f5f5f7;
+  padding: 40px 20px;
+  color: #1d1d1f;
+  box-sizing: border-box;
+  width: 100%;
+  overflow-x: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif;
+}
+
+.app-header {
+  text-align: center;
+  color: #1d1d1f;
+  margin-bottom: 50px;
+  padding: 20px;
+}
+
+.app-header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  color: #1d1d1f;
+}
+
+.streak-container {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.streak-item {
+  background: white;
+  padding: 20px 35px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e5e5e7;
+}
+
+.streak-label {
+  display: block;
+  font-size: 0.875rem;
+  color: #86868b;
+  margin-bottom: 8px;
+  font-weight: 400;
+  letter-spacing: -0.2px;
+}
+
+.streak-value {
+  display: block;
+  font-size: 2rem;
+  font-weight: 600;
+  color: #1d1d1f;
+  letter-spacing: -0.5px;
+}
+
+.calendar-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 30px;
+  padding: 20px;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.pdf-parser-section {
+  max-width: 1400px;
+  margin: 60px auto 0;
+  padding: 0 20px;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.month-container {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e5e5e7;
+  transition: box-shadow 0.2s ease;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.month-container:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.month-title {
+  text-align: center;
+  margin-bottom: 16px;
+  color: #1d1d1f;
+  font-size: 1.25rem;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  letter-spacing: -0.3px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e5e5e7;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0;
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #e5e5e7;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.calendar-day-name {
+  text-align: center;
+  font-weight: 500;
+  color: #86868b;
+  padding: 12px 8px;
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-sizing: border-box;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: #fbfbfd;
+  border-right: 1px solid #e5e5e7;
+  border-bottom: 1px solid #e5e5e7;
+}
+
+.calendar-day-name:last-child {
+  border-right: none;
+}
+
+.calendar-day {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-weight: 400;
+  transition: background-color 0.15s ease;
+  background-color: white;
+  border-right: 1px solid #e5e5e7;
+  border-bottom: 1px solid #e5e5e7;
+  color: #1d1d1f;
+  box-sizing: border-box;
+  min-width: 0;
+  overflow: hidden;
+  position: relative;
+  font-size: 0.9375rem;
+}
+
+.calendar-day:nth-child(7n) {
+  border-right: none;
+}
+
+.calendar-day:hover:not(.empty):not(.completed) {
+  background-color: #f5f5f7;
+}
+
+.calendar-day.completed {
+  background-color: #007aff;
+  color: white;
+  font-weight: 500;
+}
+
+.calendar-day.completed:hover {
+  background-color: #0051d5;
+}
+
+.calendar-day.today {
+  background-color: #f5f5f7;
+  font-weight: 600;
+  color: #007aff;
+}
+
+.calendar-day.today.completed {
+  background-color: #007aff;
+  color: white;
+}
+
+.calendar-day.today.completed:hover {
+  background-color: #0051d5;
+}
+
+.calendar-day.empty {
+  cursor: default;
+  background: #fbfbfd;
+  border-right: 1px solid #e5e5e7;
+  border-bottom: 1px solid #e5e5e7;
+}
+
+.calendar-day.empty:nth-child(7n) {
+  border-right: none;
+}
+
+.calendar-day.has-pdf {
+  position: relative;
+}
+
+.pdf-indicator {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  font-size: 0.75rem;
+  line-height: 1;
+}
+
+.calendar-day.pdf-selected {
+  background-color: #ffd700 !important;
+  border: 2px solid #ff9500;
+  box-shadow: 0 0 0 2px white, 0 0 0 4px #ffd700;
+}
+
+.calendar-day.has-pdf:hover {
+  background-color: #e8f0fe;
+}
+
+.app-footer {
+  text-align: center;
+  color: #86868b;
+  margin-top: 50px;
+  padding: 20px;
+  font-size: 0.9375rem;
+}
+
+/* PDF Attachment Modal */
+.pdf-attachment-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+}
+
+.pdf-attachment-modal-content {
+  background: white;
+  border-radius: 16px;
+  padding: 30px;
+  max-width: 500px;
+  width: 90%;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.pdf-attachment-modal-content h3 {
+  margin: 0 0 12px 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1d1d1f;
+}
+
+.pdf-attachment-modal-content > p {
+  margin: 0 0 20px 0;
+  color: #86868b;
+  font-size: 0.9375rem;
+}
+
+.pdf-attachment-info {
+  background: #f5f5f7;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-size: 0.875rem;
+  color: #1d1d1f;
+  word-break: break-word;
+}
+
+.pdf-attachment-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.pdf-attach-button {
+  padding: 12px 24px;
+  background: #007aff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.pdf-attach-button:hover {
+  background: #0051d5;
+}
+
+.pdf-cancel-button {
+  padding: 12px 24px;
+  background: transparent;
+  color: #86868b;
+  border: 1px solid #e5e5e7;
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.pdf-cancel-button:hover {
+  background: #f5f5f7;
+  color: #1d1d1f;
+}
+
+/* PDF View Modal */
+.pdf-view-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+  padding: 20px;
+}
+
+.pdf-view-modal-content {
+  background: white;
+  border-radius: 16px;
+  max-width: 800px;
+  width: 100%;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.pdf-view-header {
+  padding: 24px 30px;
+  border-bottom: 1px solid #e5e5e7;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.pdf-view-header h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1d1d1f;
+  flex: 1;
+  word-break: break-word;
+}
+
+.pdf-view-date {
+  margin: 4px 0 0 0;
+  font-size: 0.875rem;
+  color: #86868b;
+}
+
+.pdf-close-button {
+  background: transparent;
+  border: none;
+  font-size: 2rem;
+  color: #86868b;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+}
+
+.pdf-close-button:hover {
+  background: #f5f5f7;
+  color: #1d1d1f;
+}
+
+.pdf-view-text {
+  padding: 30px;
+  overflow-y: auto;
+  flex: 1;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: #1d1d1f;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.pdf-view-actions {
+  padding: 20px 30px;
+  border-top: 1px solid #e5e5e7;
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.pdf-delete-button {
+  padding: 10px 20px;
+  background: #ff3b30;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.pdf-delete-button:hover {
+  background: #d70015;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .App {
+    padding: 20px 15px;
+  }
+
+  .app-header h1 {
+    font-size: 2rem;
+  }
+
+  .streak-container {
+    gap: 15px;
+  }
+
+  .streak-item {
+    padding: 16px 24px;
+  }
+
+  .streak-value {
+    font-size: 1.75rem;
+  }
+
+  .calendar-container {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 10px;
+  }
+
+  .month-container {
+    padding: 16px;
+  }
+
+  .calendar-day {
+    font-size: 0.875rem;
+  }
+
+  .calendar-day-name {
+    padding: 10px 6px;
+    font-size: 0.75rem;
+  }
+}
+
+/* PDF Parser Styles */
+.pdf-parser-container {
+  max-width: 900px;
+  margin: 40px auto;
+  background: white;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e5e5e7;
+}
+
+.pdf-parser-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.pdf-parser-header h2 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: #1d1d1f;
+  margin-bottom: 10px;
+  letter-spacing: -0.3px;
+}
+
+.pdf-parser-header p {
+  color: #86868b;
+  font-size: 0.9375rem;
+}
+
+.pdf-upload-section {
+  margin-bottom: 30px;
+}
+
+.pdf-drop-zone {
+  border: 2px dashed #d1d1d6;
+  border-radius: 12px;
+  padding: 40px 20px;
+  text-align: center;
+  background: #fbfbfd;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.pdf-drop-zone:hover {
+  border-color: #007aff;
+  background: #f5f5f7;
+}
+
+.pdf-drop-zone.dragging {
+  border-color: #007aff;
+  background: #e8f0fe;
+  border-style: solid;
+}
+
+.pdf-drop-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.pdf-upload-icon {
+  color: #86868b;
+  margin-bottom: 8px;
+}
+
+.pdf-drop-zone.dragging .pdf-upload-icon {
+  color: #007aff;
+}
+
+.pdf-drop-text {
+  margin: 0;
+  color: #1d1d1f;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.pdf-drop-hint {
+  margin: 0;
+  color: #86868b;
+  font-size: 0.875rem;
+}
+
+.pdf-upload-input {
+  display: none;
+}
+
+.pdf-upload-button {
+  padding: 12px 24px;
+  background: #007aff;
+  color: white;
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  text-align: center;
+  transition: background-color 0.15s ease;
+  border: none;
+  cursor: pointer;
+  box-sizing: border-box;
+  margin-top: 8px;
+}
+
+.pdf-upload-button:hover:not(:disabled) {
+  background: #0051d5;
+}
+
+.pdf-upload-button:disabled {
+  background: #86868b;
+  cursor: not-allowed;
+}
+
+.pdf-file-name {
+  margin-top: 15px;
+  padding: 12px 16px;
+  background: #f5f5f7;
+  border-radius: 8px;
+  color: #1d1d1f;
+  font-size: 0.9375rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pdf-clear-button {
+  padding: 6px 12px;
+  background: transparent;
+  border: 1px solid #e5e5e7;
+  border-radius: 6px;
+  color: #86868b;
+  font-size: 0.8125rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.pdf-clear-button:hover {
+  background: #e5e5e7;
+  color: #1d1d1f;
+}
+
+.pdf-error {
+  padding: 16px;
+  background: #ff3b30;
+  color: white;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-size: 0.9375rem;
+}
+
+.pdf-loading {
+  padding: 20px;
+  text-align: center;
+  color: #86868b;
+  font-size: 0.9375rem;
+}
+
+.pdf-text-output {
+  margin-top: 30px;
+}
+
+.pdf-text-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e5e5e7;
+}
+
+.pdf-text-header h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1d1d1f;
+  margin: 0;
+  letter-spacing: -0.3px;
+}
+
+.pdf-copy-button {
+  padding: 8px 16px;
+  background: #007aff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.pdf-copy-button:hover {
+  background: #0051d5;
+}
+
+.pdf-text-content {
+  background: #fbfbfd;
+  border: 1px solid #e5e5e7;
+  border-radius: 8px;
+  padding: 20px;
+  max-height: 500px;
+  overflow-y: auto;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: #1d1d1f;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+/* Responsive PDF Parser */
+@media (max-width: 768px) {
+  .pdf-parser-container {
+    margin: 20px auto;
+    padding: 20px;
+  }
+
+  .pdf-text-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .pdf-copy-button {
+    width: 100%;
+  }
+
+  .pdf-text-content {
+    max-height: 400px;
+    font-size: 0.875rem;
+  }
+}
